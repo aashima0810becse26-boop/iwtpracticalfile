@@ -1,0 +1,342 @@
+<!--Aim:
+Create a college/student portal web page with a well organised navigation menu, clearly structured content sections, buttons, forms, and feedback messages. Apply basic UI/UX principles to ensure that the interface is intuitive, consistent , and easy to navigate
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Aashima Jethi">
+  <meta name="description" content="Student portal of Chitkara University: notices, courses, attendance and help desk.">
+  <title>Student Portal | Chitkara University</title>
+
+  <style>
+    /* ---------- Consistency: one set of colours, spacing and fonts ---------- */
+    :root {
+      --primary: #1a3c8f;
+      --primary-dark: #12296b;
+      --success: #1e7e34;
+      --error: #c62828;
+      --info: #0b6fa4;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #222222;
+      --radius: 8px;
+      --gap: 20px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg);
+           color: var(--text); line-height: 1.6; }
+
+    /* ---------- Header and navigation (visibility, easy navigation) ---------- */
+    header { background: var(--primary); color: #fff; padding: 15px 20px; }
+    header h1 { margin: 0; font-size: 24px; }
+    header p { margin: 2px 0 0; font-size: 14px; }
+
+    nav { background: var(--primary-dark); position: sticky; top: 0; z-index: 10;
+          display: flex; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 12px 18px; font-weight: bold;
+            border-bottom: 3px solid transparent; }
+    nav a:hover { background: var(--primary); }
+    nav a.active { border-bottom-color: #ffd966; background: var(--primary); }
+
+    /* ---------- Layout ---------- */
+    main { max-width: 1000px; margin: 0 auto; padding: var(--gap); }
+    section { background: var(--card); padding: var(--gap); margin-bottom: var(--gap);
+              border-radius: var(--radius); box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+              scroll-margin-top: 60px; }
+    h2 { color: var(--primary); margin-top: 0; border-bottom: 2px solid var(--bg);
+         padding-bottom: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px; }
+    .card { border: 1px solid #dde3f0; border-radius: var(--radius); padding: 15px; }
+    .card h3 { margin: 0 0 5px; font-size: 16px; }
+    .stat { font-size: 28px; font-weight: bold; color: var(--primary); margin: 0; }
+
+    /* ---------- Buttons: same shape everywhere, colour shows meaning ---------- */
+    .btn { display: inline-block; padding: 10px 18px; border: none; border-radius: 5px;
+           font-size: 15px; cursor: pointer; color: #fff; background: var(--primary);
+           text-decoration: none; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #6c757d; }
+    .btn-secondary:hover { background: #545b62; }
+    .btn-small { padding: 5px 12px; font-size: 13px; }
+    .btn:focus, a:focus, input:focus, select:focus, textarea:focus {
+      outline: 3px solid #ffbf47; outline-offset: 2px; }
+
+    /* ---------- Tables ---------- */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border: 1px solid #dde3f0; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+    tr:nth-child(even) { background: #f7f9fe; }
+    .good { color: var(--success); font-weight: bold; }
+    .low { color: var(--error); font-weight: bold; }
+
+    /* ---------- Notices ---------- */
+    .notice { display: flex; justify-content: space-between; align-items: center;
+              gap: 10px; padding: 12px; border-left: 4px solid var(--primary);
+              background: #f7f9fe; margin-bottom: 10px; }
+    .notice.read { opacity: 0.55; border-left-color: #999; }
+
+    /* ---------- Forms: label above field, clear spacing ---------- */
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-weight: bold; margin-bottom: 4px; }
+    input[type=text], input[type=email], select, textarea {
+      width: 100%; padding: 9px; border: 1px solid #aab4cc; border-radius: 5px;
+      font-size: 15px; font-family: inherit; }
+    input.invalid, select.invalid, textarea.invalid { border-color: var(--error); }
+    .hint { font-size: 12px; color: #555; }
+    .field-error { color: var(--error); font-size: 13px; min-height: 18px; }
+
+    /* ---------- Feedback messages ---------- */
+    .alert { padding: 12px 15px; border-radius: 5px; margin: 10px 0; border-left: 5px solid; }
+    .alert-success { background: #e6f4ea; border-color: var(--success); color: #14532d; }
+    .alert-error   { background: #fdeaea; border-color: var(--error);   color: #7f1d1d; }
+    .alert-info    { background: #e3f2fd; border-color: var(--info);    color: #0b4a6f; }
+    .hidden { display: none; }
+
+    #toast { position: fixed; bottom: 20px; right: 20px; background: #333; color: #fff;
+             padding: 12px 20px; border-radius: 5px; opacity: 0;
+             transition: opacity 0.3s; pointer-events: none; }
+    #toast.show { opacity: 1; }
+
+    footer { background: var(--primary-dark); color: #fff; text-align: center;
+             padding: 15px; }
+    footer a { color: #ffd966; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Skip link for keyboard users -->
+  <a href="#main-content" style="position:absolute;left:-999px;">Skip to main content</a>
+
+  <!-- Header: always shows where the user is -->
+  <header>
+    <h1>Student Portal</h1>
+    <p>Chitkara University | Welcome, Aashima Jethi (BE CSE)</p>
+  </header>
+
+  <!-- Navigation menu: same on every page, the active link is highlighted -->
+  <nav aria-label="Main menu">
+    <a href="#home" class="active">Home</a>
+    <a href="#notices">Notices</a>
+    <a href="#courses">Courses &amp; Attendance</a>
+    <a href="#helpdesk">Help Desk</a>
+    <a href="#profile">Profile</a>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- Section 1: Dashboard with quick actions -->
+    <section id="home">
+      <h2>Dashboard</h2>
+      <div class="alert alert-info" role="status">
+        Semester 3 exams begin on 15 January. Check your attendance before the last date.
+      </div>
+
+      <div class="grid">
+        <div class="card"><h3>Overall Attendance</h3><p class="stat">82%</p></div>
+        <div class="card"><h3>Current CGPA</h3><p class="stat">8.4</p></div>
+        <div class="card"><h3>Pending Fees</h3><p class="stat">Rs. 0</p></div>
+        <div class="card"><h3>Unread Notices</h3><p class="stat" id="unreadCount">3</p></div>
+      </div>
+
+      <h3>Quick Actions</h3>
+      <a href="#courses" class="btn">View Attendance</a>
+      <a href="#helpdesk" class="btn btn-secondary">Ask a Question</a>
+      <button type="button" class="btn btn-secondary" onclick="showToast('Admit card will be available from 10 January.')">Download Admit Card</button>
+    </section>
+
+    <!-- Section 2: Notices -->
+    <section id="notices">
+      <h2>Notices</h2>
+
+      <div class="notice" id="n1">
+        <div><strong>Mid-term timetable released</strong><br><small>Posted: 1 December 2026</small></div>
+        <button type="button" class="btn btn-small" onclick="markRead('n1')">Mark as read</button>
+      </div>
+      <div class="notice" id="n2">
+        <div><strong>Tech fest registrations open</strong><br><small>Posted: 28 November 2026</small></div>
+        <button type="button" class="btn btn-small" onclick="markRead('n2')">Mark as read</button>
+      </div>
+      <div class="notice" id="n3">
+        <div><strong>Library will remain closed on Sunday</strong><br><small>Posted: 25 November 2026</small></div>
+        <button type="button" class="btn btn-small" onclick="markRead('n3')">Mark as read</button>
+      </div>
+    </section>
+
+    <!-- Section 3: Courses and attendance table -->
+    <section id="courses">
+      <h2>Courses &amp; Attendance</h2>
+      <div class="table-wrap">
+        <table>
+          <caption style="text-align:left;margin-bottom:6px;"><strong>Semester 3 - Attendance Summary</strong></caption>
+          <thead>
+            <tr><th>Subject</th><th>Faculty</th><th>Attendance</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Data Structures</td><td>Dr. Faculty 1</td><td>90%</td><td class="good">Good</td></tr>
+            <tr><td>Database Management</td><td>Ms. Faculty 2</td><td>84%</td><td class="good">Good</td></tr>
+            <tr><td>Internet and Web Technologies</td><td>Mr. Faculty 3</td><td>78%</td><td class="good">Good</td></tr>
+            <tr><td>Operating Systems</td><td>Dr. Faculty 4</td><td>68%</td><td class="low">Short (below 75%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Help desk form with validation and feedback -->
+    <section id="helpdesk">
+      <h2>Help Desk</h2>
+      <p>Send us your query and we will reply within 2 working days. Fields marked * are required.</p>
+
+      <!-- Feedback message area: announced to screen readers -->
+      <div id="formMessage" class="hidden" role="alert"></div>
+
+      <form id="helpForm" novalidate>
+        <div class="form-group">
+          <label for="sname">Full Name *</label>
+          <input type="text" id="sname" placeholder="Enter your name">
+          <div class="field-error" id="snameErr"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="semail">Email *</label>
+          <input type="email" id="semail" placeholder="example@chitkara.edu.in">
+          <div class="field-error" id="semailErr"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select id="category">
+            <option value="">-- Select a category --</option>
+            <option>Attendance</option>
+            <option>Fees</option>
+            <option>Examination</option>
+            <option>Hostel</option>
+            <option>Other</option>
+          </select>
+          <div class="field-error" id="categoryErr"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="query">Your Query *</label>
+          <textarea id="query" rows="4" placeholder="Describe your problem"></textarea>
+          <div class="hint">Minimum 10 characters.</div>
+          <div class="field-error" id="queryErr"></div>
+        </div>
+
+        <button type="submit" class="btn">Submit Query</button>
+        <button type="reset" class="btn btn-secondary" onclick="clearMessages()">Clear</button>
+      </form>
+    </section>
+
+    <!-- Section 5: Profile -->
+    <section id="profile">
+      <h2>My Profile</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Name</th><td>Aashima Jethi</td></tr>
+          <tr><th>Programme</th><td>BE Computer Science and Engineering</td></tr>
+          <tr><th>University</th><td>Chitkara University, Punjab</td></tr>
+          <tr><th>Semester</th><td>3</td></tr>
+        </table>
+      </div>
+      <p>
+        <button type="button" class="btn" onclick="showToast('Profile saved successfully.')">Save Profile</button>
+        <button type="button" class="btn btn-secondary" onclick="confirmLogout()">Log Out</button>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Chitkara University. All rights reserved.</p>
+    <p><small>Webpage designed by Aashima Jethi, BE CSE, Chitkara University</small></p>
+    <p><a href="#home">Back to top</a></p>
+  </footer>
+
+  <!-- Toast: small temporary feedback message -->
+  <div id="toast" role="status"></div>
+
+  <script>
+    // ---------- Toast message (temporary feedback) ----------
+    function showToast(message) {
+      var t = document.getElementById("toast");
+      t.textContent = message;
+      t.className = "show";
+      setTimeout(function () { t.className = ""; }, 2500);
+    }
+
+    // ---------- Mark a notice as read ----------
+    var unread = 3;
+    function markRead(id) {
+      var box = document.getElementById(id);
+      if (!box.classList.contains("read")) {
+        box.classList.add("read");
+        box.querySelector("button").disabled = true;
+        box.querySelector("button").textContent = "Read";
+        unread--;
+        document.getElementById("unreadCount").textContent = unread;
+        showToast("Notice marked as read.");
+      }
+    }
+
+    // ---------- Log out with confirmation (prevents accidental actions) ----------
+    function confirmLogout() {
+      if (confirm("Are you sure you want to log out?")) {
+        showToast("You have been logged out.");
+      }
+    }
+
+    // ---------- Form validation with clear error messages ----------
+    function setError(fieldId, errId, message) {
+      document.getElementById(errId).textContent = message;
+      document.getElementById(fieldId).classList.toggle("invalid", message !== "");
+      return message === "";
+    }
+
+    function clearMessages() {
+      var errs = document.getElementsByClassName("field-error");
+      for (var i = 0; i < errs.length; i++) errs[i].textContent = "";
+      var fields = document.querySelectorAll(".invalid");
+      for (var j = 0; j < fields.length; j++) fields[j].classList.remove("invalid");
+      document.getElementById("formMessage").className = "hidden";
+    }
+
+    document.getElementById("helpForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("sname").value.trim();
+      var email = document.getElementById("semail").value.trim();
+      var cat = document.getElementById("category").value;
+      var query = document.getElementById("query").value.trim();
+      var msg = document.getElementById("formMessage");
+
+      var ok1 = setError("sname", "snameErr", /^[A-Za-z ]{3,}$/.test(name) ? "" : "Enter your name (letters only, minimum 3).");
+      var ok2 = setError("semail", "semailErr", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Enter a valid email address.");
+      var ok3 = setError("category", "categoryErr", cat !== "" ? "" : "Please select a category.");
+      var ok4 = setError("query", "queryErr", query.length >= 10 ? "" : "Please write at least 10 characters.");
+
+      if (ok1 && ok2 && ok3 && ok4) {
+        msg.className = "alert alert-success";
+        msg.textContent = "Thank you, " + name + "! Your query has been submitted. We will reply on " + email + ".";
+        document.getElementById("helpForm").reset();
+      } else {
+        msg.className = "alert alert-error";
+        msg.textContent = "Please correct the highlighted fields and try again.";
+      }
+    });
+
+    // ---------- Highlight the active menu link ----------
+    var links = document.querySelectorAll("nav a");
+    links.forEach(function (link) {
+      link.addEventListener("click", function () {
+        links.forEach(function (l) { l.classList.remove("active"); });
+        link.classList.add("active");
+      });
+    });
+  </script>
+
+</body>
+</html>
