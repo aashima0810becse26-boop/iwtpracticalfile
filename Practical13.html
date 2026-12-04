@@ -1,0 +1,37 @@
+<!--Aim:
+Create a student profile webpage demonstrating element, class, ID, attribute, and combined selectors with specificity and inheritance.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Profile</title>
+<style>
+body { font-family: Arial; color: #333; }
+h1 { color: navy; }
+.profile { background: #eee; padding: 15px; }
+#name { color: darkgreen; }
+p[ class ] { font-style: italic; }
+.profile p, .profile h2 { margin: 10px; }
+.profile p { color: teal; }
+#name { color: crimson; }
+.parent { color: purple; border: 2px solid purple; }
+.parent p { font-style: italic; }
+.inherit { border: inherit; }
+</style>
+</head>
+<body>
+<div class="profile">
+<h1 id="name">Aashima Jethi</h1>
+<h2>Student Profile</h2>
+<p>BE CSE Student | Chitkara University</p>
+<p class="highlight">Interested in web development and technology.</p>
+</div>
+<div class="parent">
+Parent text.
+<p>Child paragraph inherits text color.</p>
+<p class="inherit">This paragraph inherits the border.</p>
+</div>
+</body>
+</html>
+
