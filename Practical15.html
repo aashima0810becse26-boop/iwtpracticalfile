@@ -1,0 +1,27 @@
+<!--Aim:
+Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping, and sizing.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Menu</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+.menu { display: flex; flex-direction: row; flex-wrap: wrap; gap: 20px; justify-content: center; }
+.item { flex: 1 1 220px; max-width: 280px; padding: 20px; background: #fff3df; border-radius: 10px; }
+.item h2 { color: #a34b00; }
+.price { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Restaurant Menu</h1>
+<div class="menu">
+<div class="item"><h2>Pizza</h2><p>Cheese and vegetable pizza</p><p class="price">₹250</p></div>
+<div class="item"><h2>Burger</h2><p>Classic veggie burger</p><p class="price">₹120</p></div>
+<div class="item"><h2>Pasta</h2><p>Creamy white sauce pasta</p><p class="price">₹200</p></div>
+<div class="item"><h2>Sandwich</h2><p>Fresh grilled sandwich</p><p class="price">₹100</p></div>
+</div>
+</body>
+</html>
