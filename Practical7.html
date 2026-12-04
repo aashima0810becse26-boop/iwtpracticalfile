@@ -1,0 +1,41 @@
+<!--Aim:
+To enhance the student registration form by implementing HTML5 validation using the required, pattern, min, max, minlength, maxlength and email attributes, along with other appropriate attributes.
+-->
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Registration Form - Chitkara University</title> </head> <body>
+<header> <h1>Student Registration Form</h1> <p>Chitkara University - Admission 2026-27</p> <small>* Fields are compulsory</small> </header>
+<hr>
+<form action="#" method="post">
+<fieldset> <legend>Personal Details</legend>
+<p>Name: <input type="text" name="name" required minlength="3" maxlength="40" pattern="[A-Za-z ]{3,40}"> </p>
+<p>Father's Name: <input type="text" name="father" required pattern="[A-Za-z ]{3,40}"> </p>
+<p>DOB: <input type="date" name="dob" min="1986-01-01" max="2010-12-31" required> </p>
+Gender: <input type="radio" name="gender" required> Male <input type="radio" name="gender"> Female <input type="radio" name="gender"> Other
+</fieldset>
+<br>
+<fieldset> <legend>Contact Details</legend>
+<p>Email: <input type="email" name="email" required maxlength="50"> </p>
+<p>Mobile: <input type="tel" name="mobile" required pattern="[6-9][0-9]{9}" maxlength="10"> </p>
+<p>PIN Code: <input type="text" name="pin" required pattern="[1-9][0-9]{5}" maxlength="6"> </p>
+<p>Website: <input type="url" name="website"> </p>
+<p>Address: <textarea name="address" required minlength="10" maxlength="200"></textarea> </p> </fieldset>
+<br>
+<fieldset> <legend>Academic Details</legend>
+<p>Course: <select name="course" required> <option value="">Select Course</option> <option>BE-CSE</option> <option>BE-ECE</option> <option>BE-ME</option> <option>BCA</option> <option>MBA</option> </select> </p>
+<p>Percentage: <input type="number" name="percentage" min="50" max="100" step="0.01" required> </p>
+<p>Passing Year: <input type="number" name="year" min="2020" max="2026" required> </p>
+<p>Roll Number: <input type="text" name="roll" pattern="[0-9]{6,10}" required> </p>
+<p>Entrance Number: <input type="text" name="entrance" pattern="[A-Z]{2}[0-9]{8,10}"> </p>
+<p>Preferences: <input type="number" name="preferences" min="1" max="3" value="1"> </p> </fieldset>
+<br>
+<fieldset> <legend>Login Account</legend>
+<p>Username: <input type="text" name="username" minlength="5" maxlength="15" pattern="[A-Za-z][A-Za-z0-9_]{4,14}" required> </p>
+<p>Password: <input type="password" name="password" minlength="8" maxlength="20" pattern="(?=.[0-9])(?=.[a-z])(?=.*[A-Z]).{8,20}" required> </p>
+<p>Confirm Password: <input type="password" name="confirm" required> </p> </fieldset>
+<br>
+<input type="checkbox" required> I declare the information is correct.
+<br><br>
+<input type="submit" value="Register"> <input type="reset" value="Clear Form">
+</form>
+<hr>
+<footer> <p>© 2026 Chitkara University</p> <small>Designed by Aashima Jethi, BE CSE</small> </footer>
+</body> </html>
