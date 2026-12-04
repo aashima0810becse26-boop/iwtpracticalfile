@@ -1,0 +1,211 @@
+<!--Aim:
+To develop a course information webpage using ordered and unordered lists, nested lists, tables, hyperlinks and navigation links.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Aashima Jethi">
+  <title>Course Information - BE CSE</title>
+</head>
+<body>
+  <!-- Header: page title -->
+  <header>
+    <h1>BE Computer Science and Engineering</h1>
+    <p><em>Chitkara University - Course Information</em></p>
+  </header>
+  <!-- Navigation links: jump to sections of this page and to external sites -->
+  <nav>
+    <a href="#overview">Overview</a> |
+    <a href="#subjects">Subjects</a> |
+    <a href="#syllabus">Syllabus</a> |
+    <a href="#timetable">Timetable</a> |
+    <a href="#links">Useful Links</a>
+  </nav>
+  <hr>
+  <main>
+    <!-- Section 1: Unordered list -->
+    <section id="overview">
+      <h2>Course Overview</h2>
+      <p>The BE CSE programme prepares students for careers in software and technology.</p>
+      <h3>Highlights of the Course</h3>
+      <ul>
+        <li>Duration: 4 Years (8 Semesters)</li>
+        <li>Eligibility: 10+2 with Physics, Chemistry and Mathematics</li>
+        <li>Practical, project-based learning</li>
+        <li>Placement support and industry training</li>
+      </ul>
+      <h3>Admission Steps</h3>
+      <!-- Ordered list -->
+      <ol>
+        <li>Visit the university website</li>
+        <li>Fill in the online application form</li>
+        <li>Upload the required documents</li>
+        <li>Pay the application fee</li>
+        <li>Attend counselling and confirm admission</li>
+      </ol>
+    </section>
+    <hr>
+    <!-- Section 2: Nested lists -->
+    <section id="subjects">
+      <h2>Subjects by Year</h2>
+      <!-- Nested unordered lists inside an unordered list -->
+      <ul>
+        <li>First Year
+          <ul>
+            <li>Engineering Mathematics</li>
+            <li>Engineering Physics</li>
+            <li>Programming in C</li>
+          </ul>
+        </li>
+        <li>Second Year
+          <ul>
+            <li>Data Structures</li>
+            <li>Object Oriented Programming</li>
+            <li>Database Management Systems</li>
+          </ul>
+        </li>
+        <li>Third Year
+          <ul>
+            <li>Operating Systems</li>
+            <li>Computer Networks</li>
+            <li>Internet and Web Technologies</li>
+          </ul>
+        </li>
+      </ul>
+      <!-- Nested ordered list with a different numbering type -->
+      <h3>Learning Path (Nested Ordered List)</h3>
+      <ol>
+        <li>Programming Basics
+          <ol type="a">
+            <li>C Language</li>
+            <li>C++ Language</li>
+          </ol>
+        </li>
+        <li>Web Development
+          <ol type="a">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+          </ol>
+        </li>
+        <li>Advanced Topics
+          <ol type="a">
+            <li>Artificial Intelligence</li>
+            <li>Cloud Computing</li>
+          </ol>
+        </li>
+      </ol>
+    </section>
+    <hr>
+    <!-- Section 3: Table with caption, header, body and footer -->
+    <section id="syllabus">
+      <h2>Semester 1 Syllabus</h2>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <caption><strong>Semester 1 Subjects and Credits</strong></caption>
+        <thead>
+          <tr>
+            <th>Sr. No.</th>
+            <th>Subject Code</th>
+            <th>Subject Name</th>
+            <th>Type</th>
+            <th>Credits</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>CS101</td>
+            <td>Engineering Mathematics</td>
+            <td>Theory</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>CS102</td>
+            <td>Engineering Physics</td>
+            <td>Theory</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>CS103</td>
+            <td>Programming in C</td>
+            <td>Theory</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>CS104</td>
+            <td>Programming in C Lab</td>
+            <td>Practical</td>
+            <td>2</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4"><strong>Total Credits</strong></td>
+            <td><strong>13</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+    <hr>
+
+    <!-- Section 4: Table using rowspan and colspan -->
+    <section id="timetable">
+      <h2>Weekly Timetable</h2>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+          <th>Day</th>
+          <th>9:00 - 10:00</th>
+          <th>10:00 - 11:00</th>
+          <th>11:00 - 12:00</th>
+        </tr>
+        <tr>
+          <td>Monday</td>
+          <td>Mathematics</td>
+          <td>Physics</td>
+          <td>Programming in C</td>
+        </tr>
+        <tr>
+          <td>Tuesday</td>
+          <td>Programming in C</td>
+          <td colspan="2" align="center">Programming Lab (2 hours)</td>
+        </tr>
+        <tr>
+          <td>Wednesday</td>
+          <td>Physics</td>
+          <td>Mathematics</td>
+          <td rowspan="2" align="center">Library / Self Study</td>
+        </tr>
+        <tr>
+          <td>Thursday</td>
+          <td>Mathematics</td>
+          <td>Programming in C</td>
+        </tr>
+      </table>
+    </section>
+    <hr>
+    <!-- Section 5: Hyperlinks -->
+    <section id="links">
+      <h2>Useful Links</h2>
+      <ul>
+        <li><a href="https://www.chitkara.edu.in" target="_blank">Chitkara University Website</a></li>
+        <li><a href="https://www.w3schools.com/html/" target="_blank">Learn HTML - W3Schools</a></li>
+        <li><a href="mailto:admissions@example.com">Email the Admission Office</a></li>
+        <li><a href="department.html">Go to Department Page (previous experiment)</a></li>
+        <li><a href="#overview">Back to Course Overview</a></li>
+      </ul>
+    </section>
+  </main>
+  <hr>
+  <!-- Footer with navigation back to top -->
+  <footer>
+    <p>&copy; 2026 Department of Computer Science and Engineering, Chitkara University.</p>
+    <p><small>Webpage designed by Aashima Jethi, BE CSE, Chitkara University</small></p>
+    <p><a href="#overview">Back to top</a></p>
+  </footer>
+</body>
+</html>
