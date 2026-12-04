@@ -1,0 +1,143 @@
+<!--Aim:
+To create a college event webpage incorporating images, audio and video using appropriate HTML5 elements and attributes.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Aashima Jethi">
+  <title>TechNova 2026 - Annual Tech Fest</title>
+</head>
+
+<body>
+
+  <!-- Header: event title and banner image -->
+  <header>
+    <h1>TechNova 2026 - Annual Tech Fest</h1>
+    <p><em>Chitkara University - Where ideas meet innovation</em></p>
+
+    <!-- img: src = file path, alt = text shown if image fails, width/height = size -->
+    <img src="banner.jpg" alt="TechNova 2026 event banner" width="600" height="250">
+  </header>
+
+  <!-- Navigation links -->
+  <nav>
+    <a href="#about">About</a> |
+    <a href="#gallery">Gallery</a> |
+    <a href="#audio">Audio</a> |
+    <a href="#video">Video</a> |
+    <a href="#register">Register</a>
+  </nav>
+
+  <hr>
+
+  <main>
+
+    <!-- About the event -->
+    <section id="about">
+      <h2>About the Event</h2>
+      <p>
+        <strong>TechNova 2026</strong> is the annual technical festival of
+        Chitkara University. Students take part in coding contests, robotics,
+        web design, gaming and project exhibitions.
+      </p>
+      <ul>
+        <li>Date: 20 - 22 January 2027</li>
+        <li>Venue: Main Auditorium, Chitkara University, Punjab</li>
+        <li>Entry: Free for all students</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <!-- Images using figure and figcaption -->
+    <section id="gallery">
+      <h2>Photo Gallery</h2>
+
+      <figure>
+        <img src="gallery1.jpg" alt="Students in a coding competition" width="300" height="200">
+        <figcaption>Coding competition</figcaption>
+      </figure>
+
+      <figure>
+        <img src="gallery2.jpg" alt="Robotics exhibition" width="300" height="200">
+        <figcaption>Robotics exhibition</figcaption>
+      </figure>
+
+      <figure>
+        <img src="gallery3.jpg" alt="Prize distribution ceremony" width="300" height="200"
+             title="Prize distribution ceremony">
+        <figcaption>Prize distribution ceremony</figcaption>
+      </figure>
+
+      <!-- Image as a hyperlink -->
+      <p>
+        Click the image to see the full banner:<br>
+        <a href="banner.jpg" target="_blank">
+          <img src="banner.jpg" alt="Open full banner" width="150">
+        </a>
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- Audio element -->
+    <section id="audio">
+      <h2>Event Anthem (Audio)</h2>
+      <p>Listen to the official TechNova anthem:</p>
+
+      <!-- controls: play/pause/volume bar, preload: how much to load in advance -->
+      <audio controls preload="metadata">
+        <source src="anthem.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+
+      <p><small>Tip: use the controls to play, pause and change the volume.</small></p>
+    </section>
+
+    <hr>
+
+    <!-- Video element -->
+    <section id="video">
+      <h2>Event Highlights (Video)</h2>
+      <p>Watch the highlights of last year's TechNova:</p>
+
+      <!-- poster: image shown before playing; controls: player buttons;
+           width/height: size; muted loop autoplay can be added if required -->
+      <video controls width="480" height="270" poster="poster.jpg" preload="metadata">
+        <source src="highlights.mp4" type="video/mp4">
+        Your browser does not support the video element.
+      </video>
+
+      <p>
+        <a href="highlights.mp4" download>Download the video</a>
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- Registration details -->
+    <section id="register">
+      <h2>Register Now</h2>
+      <p>
+        For registration, write to
+        <a href="mailto:technova@example.com">technova@example.com</a>
+        or visit the
+        <a href="https://www.chitkara.edu.in" target="_blank">university website</a>.
+      </p>
+    </section>
+
+  </main>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 TechNova, Chitkara University.</p>
+    <p><small>Webpage designed by Aashima Jethi, BE CSE, Chitkara University</small></p>
+    <p><a href="#about">Back to top</a></p>
+  </footer>
+
+</body>
+</html>
