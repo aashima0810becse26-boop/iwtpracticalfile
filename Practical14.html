@@ -1,0 +1,24 @@
+<!--Aim:
+Design a product/service card layout using margins, padding, borders, background, height, and CSS box-sizing.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Cards</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial; background: #f2f2f2; }
+.card { width: 260px; height: 300px; margin: 20px; padding: 20px;
+        border: 2px solid #555; background: white; display: inline-block; }
+.card h2 { color: navy; }
+.price { font-weight: bold; color: green; }
+button { padding: 10px 20px; background: navy; color: white; border: 0; }
+</style>
+</head>
+<body>
+<div class="card"><h2>Laptop</h2><p>Powerful laptop for study and work.</p><p class="price">₹55,000</p><button>Buy Now</button></div>
+<div class="card"><h2>Headphones</h2><p>Comfortable wireless headphones.</p><p class="price">₹2,500</p><button>Buy Now</button></div>
+<div class="card"><h2>Smart Watch</h2><p>Track fitness and notifications.</p><p class="price">₹4,000</p><button>Buy Now</button></div>
+</body>
+</html>
