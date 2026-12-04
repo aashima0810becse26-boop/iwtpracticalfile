@@ -1,0 +1,108 @@
+<!--Aim:
+To create an HTML5 form for an online student registration portal using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas and buttons.
+-->
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <meta name="author" content="Aashima Jethi"> <title>Student Registration Portal</title> </head> <body>
+<header> <h1>Online Student Registration Portal</h1> <p><em>Chitkara University - Admission Session 2026-27</em></p> </header>
+<hr>
+<main> <form action="#" method="post">
+<fieldset>
+    <legend>Personal Details</legend>
+    <p>Full Name:
+        <input type="text" name="fullname" required>
+    </p>
+    <p>Father's Name:
+        <input type="text" name="fathername" required>
+    </p>
+    <p>DOB:
+        <input type="date" name="dob" required>
+    </p>
+    Gender:
+    <input type="radio" name="gender" value="Male" required> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <input type="radio" name="gender" value="Other"> Other
+</fieldset>
+<br>
+<fieldset>
+    <legend>Contact Details</legend>
+    <p>Email:
+        <input type="email" name="email" required>
+    </p>
+    <p>Mobile:
+        <input type="tel" name="mobile"
+               pattern="[6-9][0-9]{9}" required>
+    </p>
+    <p>Address:
+        <textarea name="address" required></textarea>
+    </p>
+</fieldset>
+<br>
+<fieldset>
+    <legend>Academic Details</legend>
+    <p>Course:
+        <select name="course" required>
+            <option value="">Select Course</option>
+            <option>BE-CSE</option>
+            <option>BE-ECE</option>
+            <option>BE-ME</option>
+            <option>BCA</option>
+            <option>MBA</option>
+        </select>
+    </p>
+    <p>12th Board:
+        <select name="board">
+            <option>CBSE</option>
+            <option selected>PSEB</option>
+            <option>ICSE</option>
+            <option>Other</option>
+        </select>
+    </p>
+    <p>Percentage:
+        <input type="number" name="percentage"
+               min="0" max="100" required>
+    </p>
+    <p>Languages:
+        <select name="languages" multiple size="4">
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Punjabi</option>
+            <option>Other</option>
+        </select>
+    </p>
+</fieldset>
+<br>
+
+<fieldset>
+    <legend>Extra-Curricular Interests</legend>
+    <input type="checkbox" name="interest" value="Sports"> Sports
+    <input type="checkbox" name="interest" value="Music"> Music
+    <input type="checkbox" name="interest" value="Coding" checked> Coding
+    <input type="checkbox" name="interest" value="Art"> Art
+    <input type="checkbox" name="interest" value="Travel"> Travel
+</fieldset>
+<br>
+<fieldset>
+    <legend>Login Account</legend>
+    <p>Username:
+        <input type="text" name="username"
+               minlength="5" maxlength="15" required>
+    </p>
+    <p>Password:
+        <input type="password" name="password"
+               minlength="6" required>
+    </p>
+    <p>Confirm Password:
+        <input type="password" name="confirmpassword"
+               minlength="6" required>
+    </p>
+</fieldset>
+<br>
+<input type="checkbox" required>
+I declare that the information given is correct.
+<br><br>
+<input type="submit" value="Register">
+<input type="reset" value="Clear Form">
+<button type="button">Help</button>
+</form> </main>
+<hr>
+<footer> <p>© 2026 Chitkara University</p> <small>Designed by Aashima Jethi, BE CSE</small> </footer>
+</body> </html>
