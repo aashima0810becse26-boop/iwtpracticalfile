@@ -1,0 +1,42 @@
+<!--Aim:
+A news portal needs to work across mobile phones, tablets, and desktops. Create a
+responsive webpage using viewport units, relative units, breakpoints, and media
+queries.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Punjab Times</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Georgia, serif; line-height: 1.6; }
+    header { background: #b91c1c; color: white; padding: 3vh 4vw; }      /* viewport units */
+    header h1 { font-size: 2rem; }                                        /* relative unit */
+    nav { background: #111; display: flex; flex-wrap: wrap; }
+    nav a { color: white; padding: 0.8em 1.2em; text-decoration: none; flex: 1; text-align: center; }
+    .layout { display: grid; gap: 1.2em; padding: 4vw; grid-template-columns: 1fr; }   /* mobile: 1 column */
+    .story { background: #f1f5f9; padding: 1em; border-radius: 8px; }
+    footer { background: #111; color: white; text-align: center; padding: 1em; }
+
+    /* Tablet: 600px and above */
+    @media (min-width: 600px) { .layout { grid-template-columns: 1fr 1fr; } }
+    /* Desktop: 992px and above */
+    @media (min-width: 992px) { .layout { grid-template-columns: repeat(3, 1fr); } header h1 { font-size: 3rem; } }
+  </style>
+</head>
+<body>
+  <header><h1>The Punjab Times</h1></header>
+  <nav><a href="#">Home</a><a href="#">India</a><a href="#">Tech</a><a href="#">Sports</a></nav>
+  <main class="layout">
+    <article class="story"><h2>Smart irrigation in Punjab</h2><p>Sensors help farmers save water.</p></article>
+    <article class="story"><h2>Student art fair</h2><p>Record crowd at the annual exhibition.</p></article>
+    <article class="story"><h2>New AI lab opens</h2><p>First-year students get access.</p></article>
+    <article class="story"><h2>Winter tourism</h2><p>Himalayan towns see a boom.</p></article>
+    <article class="story"><h2>Cricket update</h2><p>University team wins the final.</p></article>
+    <article class="story"><h2>Weather alert</h2><p>Dense fog expected this week.</p></article>
+  </main>
+  <footer>&copy; 2026 Aashima Jethi</footer>
+</body>
+</html>
