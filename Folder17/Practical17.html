@@ -1,0 +1,54 @@
+<!--Aim:
+Develop a website by applying CSS transforms, transitions, and keyframe animations
+to images, buttons, cards, and other interface elements.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Animations</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; text-align: center; padding: 20px; }
+    h1 { animation: fadeIn 1.5s; }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin: 30px 0; }
+
+    /* Transition + transform on an image */
+    .img-box { width: 220px; height: 150px; overflow: hidden; border-radius: 10px; }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .img-box:hover img { transform: scale(1.2) rotate(3deg); }
+
+    /* Transition on a button */
+    button { background: #14b8a6; border: 0; padding: 12px 24px; border-radius: 25px; font-size: 1rem; cursor: pointer;
+             transition: transform 0.3s, background 0.3s; }
+    button:hover { transform: translateY(-5px) scale(1.1); background: #5eead4; }
+
+    /* Transform on a card */
+    .card { width: 180px; padding: 20px; background: #1e293b; border-radius: 12px; transition: transform 0.4s; }
+    .card:hover { transform: perspective(500px) rotateY(15deg) skewX(-3deg); }
+
+    /* Keyframe animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse  { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+    @keyframes spin   { to { transform: rotate(360deg); } }
+    @keyframes slide  { 0% { margin-left: 0; } 50% { margin-left: 200px; } 100% { margin-left: 0; } }
+
+    .pulse  { font-size: 2rem; animation: pulse 1.5s infinite; }
+    .loader { width: 40px; height: 40px; border: 5px solid #334155; border-top-color: #14b8a6; border-radius: 50%; animation: spin 1s linear infinite; }
+    .ball   { width: 40px; height: 40px; background: orange; border-radius: 50%; animation: slide 3s infinite ease-in-out; }
+  </style>
+</head>
+<body>
+  <h1>Transforms, Transitions and Animations</h1>
+
+  <div class="row">
+    <div class="img-box"><img src="photo1.jpg" alt="Nature photo"></div>
+    <div class="img-box"><img src="photo2.jpg" alt="Sunset photo"></div>
+  </div>
+
+  <div class="row"><button>Hover me</button> <div class="card">Hover for 3D tilt</div></div>
+
+  <div class="row"><span class="pulse">&#10084;</span> <div class="loader"></div></div>
+  <div style="width: 300px; margin: auto; text-align: left;"><div class="ball"></div></div>
+</body>
+</html>
