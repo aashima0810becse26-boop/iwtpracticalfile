@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Practical 9: Student portal, navigation, forms, buttons, feedback - Aashima Jethi -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal</title>
+</head>
+<body>
+
+  <header>
+    <h1>Student Portal</h1>
+    <nav>
+      <a href="#home">Home</a> |
+      <a href="#courses">Courses</a> |
+      <a href="#feedback">Feedback</a> |
+      <a href="#help">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <h2>Welcome, Aashima</h2>
+      <p>Attendance: 92% | Pending practicals: 3</p>
+      <button type="button">View Timetable</button>
+      <button type="button">Download Notes</button>
+    </section>
+
+    <section id="courses">
+      <h2>My Courses</h2>
+      <ul>
+        <li>Internet and Web Technologies</li>
+        <li>Programming in C</li>
+        <li>Engineering Mathematics</li>
+      </ul>
+    </section>
+
+    <section id="feedback">
+      <h2>Send Feedback</h2>
+      <form id="fb">
+        <p><label for="n">Name</label><br><input type="text" id="n" required></p>
+        <p><label for="m">Message</label><br><textarea id="m" rows="3" required></textarea></p>
+        <button type="submit">Send Feedback</button>
+      </form>
+      <p id="msg" role="status"></p>
+    </section>
+
+    <section id="help">
+      <h2>Need Help?</h2>
+      <p>Email <a href="mailto:support@example.com">support@example.com</a></p>
+    </section>
+  </main>
+
+  <footer><p>&copy; 2026 Aashima Jethi</p></footer>
+
+  <script>
+    document.getElementById("fb").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("msg").textContent =
+        "Thank you, " + document.getElementById("n").value + "! Your feedback was sent.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
