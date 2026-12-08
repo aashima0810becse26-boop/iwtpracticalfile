@@ -1,0 +1,50 @@
+<!--Aim:
+Develop any webpage with pseudo-classes and pseudo-elements. Use pseudo
+elements ::before and ::after to insert decorative or functional content without
+modifying HTML
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pseudo Classes and Elements</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 700px; margin: auto; padding: 20px; }
+
+    /* Pseudo-classes */
+    a:hover { color: crimson; text-decoration: underline; }
+    a:visited { color: purple; }
+    button:hover { background: darkcyan; color: white; }
+    input:focus { outline: 3px solid orange; }
+    input:required { border-left: 5px solid red; }
+    li:first-child { font-weight: bold; }
+    li:last-child { color: #b45309; }
+    li:nth-child(even) { background: #f0fdfa; }
+
+    /* Pseudo-elements: content added without changing the HTML */
+    h1::before { content: "Camera "; }
+    h1::after { content: " Pencil"; }
+    p::first-letter { font-size: 2.5rem; color: teal; float: left; padding-right: 5px; }
+    p::first-line { font-variant: small-caps; }
+    ::selection { background: yellow; }
+    .new::after { content: "NEW"; background: red; color: white; font-size: 0.7rem; padding: 2px 6px; margin-left: 6px; border-radius: 8px; }
+    a[href^="http"]::after { content: " (external)"; font-size: 0.8rem; }
+    .quote::before { content: "\201C"; font-size: 2rem; color: teal; }
+    .quote::after  { content: "\201D"; font-size: 2rem; color: teal; }
+  </style>
+</head>
+<body>
+  <h1>Creative Corner</h1>
+  <p>Welcome to my page about travelling, nature photography and sketching. The first letter and first line are styled with pseudo-elements.</p>
+  <p class="quote">Photography is the art of frozen time</p>
+  <h2 class="new">Latest posts</h2>
+  <ul>
+    <li>Spiti Valley diary</li>
+    <li>Sketching with charcoal</li>
+    <li>Golden hour tips</li>
+    <li>Monsoon in Punjab</li>
+  </ul>
+  <p><a href="https://www.chitkara.edu.in">University website</a></p>
+  <form><input type="text" required placeholder="Your name"> <button type="button">Hover me</button></form>
+</body>
+</html>
