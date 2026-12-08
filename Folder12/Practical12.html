@@ -1,0 +1,48 @@
+<!--Aim:
+Create a student profile webpage demonstrating element, class, ID, attribute, and
+combined selectors along with specificity, and inheritance.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Profile</title>
+  <style>
+    body { font-family: Arial; color: #1e293b; }          /* inherited by children */
+    h1 { color: teal; }                                   /* element selector */
+    .card { border: 2px solid teal; padding: 10px; }      /* class selector */
+    #profile { background: #f0fdfa; }                     /* ID selector */
+    a[href^="https"] { color: #b45309; }                  /* attribute selector */
+    input[type="text"] { border: 2px solid purple; }      /* attribute selector */
+    .card p.note { color: purple; font-style: italic; }   /* combined selector */
+    ul > li { list-style: square; }                       /* child selector */
+    h2, h3 { font-family: Georgia; }                      /* group selector */
+
+    /* Specificity: element < class < ID < !important */
+    p { color: gray; }
+    .demo { color: blue; }
+    #demo { color: green; }
+    .important { color: orange !important; }
+  </style>
+</head>
+<body>
+  <h1>Student Profile</h1>
+  <div class="card" id="profile">
+    <h2>Aashima Jethi</h2>
+    <p>B.E. CSE, Semester 1, Chitkara University.</p>
+    <p class="note">Loves travelling, photography and sketching.</p>
+    <ul><li>Technology</li><li>Photography</li></ul>
+    <p><a href="https://www.chitkara.edu.in">University website</a></p>
+    <input type="text" value="Aashi">
+  </div>
+
+  <h2>Specificity</h2>
+  <p>Element selector: gray</p>
+  <p class="demo">Class beats element: blue</p>
+  <p class="demo" id="demo">ID beats class: green</p>
+  <p class="demo important" id="demo2">!important beats ID: orange</p>
+
+  <h2>Inheritance</h2>
+  <div style="color: teal; border: 1px dashed teal;">Parent color is inherited by <em>this child</em>, but the border is not.</div>
+</body>
+</html>
