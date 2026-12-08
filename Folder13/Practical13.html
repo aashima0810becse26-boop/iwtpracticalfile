@@ -1,0 +1,37 @@
+<!--Aim:
+Design a product/service card layout using margins, padding, borders, backgrounds,
+width, height, and the CSS box-sizing property.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Service Cards</title>
+  <style>
+    body { font-family: Verdana, sans-serif; background: #e2e8f0; }
+    h1 { text-align: center; }
+    .cards { display: flex; flex-wrap: wrap; justify-content: center; }
+    .card {
+      width: 250px;
+      height: 200px;
+      margin: 15px;
+      padding: 20px;
+      border: 3px solid teal;
+      border-radius: 12px;
+      background-color: white;
+      box-sizing: border-box;     /* width includes padding and border */
+    }
+    .card.content { box-sizing: content-box; border-color: crimson; }   /* grows larger */
+    .card h2 { margin-top: 0; color: teal; }
+    .card a { display: inline-block; padding: 6px 14px; background: teal; color: white; text-decoration: none; border-radius: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Photography Services</h1>
+  <div class="cards">
+    <div class="card"><h2>Trek Photography</h2><p>Mountain landscapes on a guided trek.</p><a href="#">Book now</a></div>
+    <div class="card"><h2>Sunset Sessions</h2><p>Golden-hour shoots across Punjab.</p><a href="#">Book now</a></div>
+    <div class="card content"><h2>Sketch Workshop</h2><p>This card uses content-box, so it is wider.</p><a href="#">Join</a></div>
+  </div>
+</body>
+</html>
