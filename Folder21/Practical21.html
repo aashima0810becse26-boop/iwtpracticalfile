@@ -1,24 +1,30 @@
 <!--Aim:
-Deploy a tested and optimized static website on GitHub Pages. Create and configure
-the repository, upload the required website files
+A responsive college event webpage contains multiple images, CSS files, and media
+resources. Test the webpage on different browsers and screen sizes, identify
+compatibility issues, and optimize its images, CSS, and media resources to improve
+loading performance.
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My GitHub Pages Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Event</title>
+<link rel="stylesheet" href="style.css">
 <style>
-body { font-family: Arial; max-width: 800px; margin: 40px auto; padding: 20px; }
-header { background: #24292e; color: white; padding: 20px; }
-a { color: #0969da; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 15px; }
+.gallery img { width: 100%; height: 180px; object-fit: cover; }
 </style>
 </head>
 <body>
-<header><h1>My Static Website</h1><p>Published using GitHub Pages</p></header>
-<h2>About</h2><p>This is a simple optimized website hosted for free on GitHub Pages.</p>
-<h2>Projects</h2><ul><li>Student Portal</li><li>Course Catalogue</li><li>Personal Profile</li></ul>
-<p><a href="https://github.com/">Visit GitHub</a></p>
+<h1>College Fest Gallery</h1>
+<div class="gallery">
+<img src="https://placehold.co/500x300?text=Music" alt="Music event" loading="lazy">
+<img src="https://placehold.co/500x300?text=Dance" alt="Dance performance" loading="lazy">
+<img src="https://placehold.co/500x300?text=Exhibition" alt="College exhibition" loading="lazy">
+</div>
+<h2>Event Video</h2>
+<video controls width="480" preload="metadata"><source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"></video>
 </body>
 </html>
 
