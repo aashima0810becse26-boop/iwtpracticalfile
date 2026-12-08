@@ -1,0 +1,67 @@
+<!--Aim:
+Improve the college/student webpage by implementing semantic HTML elements,
+meaningful labels, alternative text for images, accessible form controls, keyboard
+friendly navigation, and appropriate accessibility features to make the webpage usable
+by a wider range of users.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible College Page</title>
+</head>
+<body>
+
+  <a href="#main">Skip to main content</a>
+
+  <header>
+    <h1>Chitkara Campus Life</h1>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a> |
+      <a href="#gallery">Gallery</a> |
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p>This page can be used with a keyboard (Tab, Shift+Tab, Enter) and a screen reader.</p>
+    </section>
+
+    <section id="gallery" aria-labelledby="gal-h">
+      <h2 id="gal-h">Gallery</h2>
+      <figure>
+        <img src="campus.jpg" alt="Students sitting on the lawn of the university campus" width="400" height="250">
+        <figcaption>Evening on campus</figcaption>
+      </figure>
+    </section>
+
+    <section id="contact" aria-labelledby="con-h">
+      <h2 id="con-h">Contact Us</h2>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Your details</legend>
+          <p>
+            <label for="nm">Name (required)</label><br>
+            <input type="text" id="nm" required aria-required="true" autocomplete="name">
+          </p>
+          <p>
+            <label for="em">Email (required)</label><br>
+            <input type="email" id="em" required aria-required="true" aria-describedby="hint" autocomplete="email">
+            <br><small id="hint">We will only use this to reply to you.</small>
+          </p>
+          <p>
+            <label for="ms">Message</label><br>
+            <textarea id="ms" rows="3"></textarea>
+          </p>
+        </fieldset>
+        <button type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer><p>&copy; 2026 Aashima Jethi</p></footer>
+</body>
+</html>
