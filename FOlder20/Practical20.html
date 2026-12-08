@@ -1,0 +1,23 @@
+<!--Aim:
+Acollege website has been developed using HTML5 and CSS3, but some elements are
+incorrectly aligned, links are not working, and the webpage contains HTML and CSS
+errors. Identify and correct the errors using Browser Developer Tools and validate the
+corrected HTML and CSS code.
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chitkara College</title>
+  <link rel="stylesheet" href="styles.css">     <!-- Error 1: file is actually named style.css -->
+</head>
+<body>
+  <h1>Chitkara College                          <!-- Error 2: h1 not closed -->
+  <ul>
+    <li><a href="aboutus.html">About</a></li>   <!-- Error 3: page is about.html -->
+    <li><a href="#contact"Contact</a></li>      <!-- Error 4: missing > -->
+  </ul>
+  <img src="campus.jpg">                        <!-- Error 5: no alt attribute -->
+  <p class="box">Welcome</p></b>                <!-- Error 6: stray closing tag -->
+  <div id="x">One</div><div id="x">Two</div>   <!-- Error 7: duplicate id -->
+</body>
+</html>
