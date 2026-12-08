@@ -1,0 +1,74 @@
+<!--Aim:
+Create a college event webpage incorporating images, audio, and video using
+appropriate HTML5 elements and attributes.
+-->
+<!DOCTYPE html>
+<!-- Practical 5: Images, audio and video using HTML5 - Aashima Jethi -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitkara Cultural Fest 2026</title>
+</head>
+<body>
+
+  <header>
+    <h1>Chitkara Cultural Fest 2026</h1>
+    <p>Join us for music, art and photography showcases!</p>
+  </header>
+
+  <main>
+
+    <!-- Images -->
+    <section>
+      <h2>Photo Gallery</h2>
+
+      <figure>
+        <img src="mountain.jpg" alt="Mountain landscape at sunrise" width="400" height="267">
+        <figcaption>Nature Photography Exhibit</figcaption>
+      </figure>
+
+      <figure>
+        <img src="sunset.jpg" alt="Sunset over a lake" width="400" height="267">
+        <figcaption>Sunset Walk</figcaption>
+      </figure>
+
+      <figure>
+        <img src="hills.jpg" alt="Pencil sketch of hills" width="400" height="267">
+        <figcaption>Sketching Contest</figcaption>
+      </figure>
+    </section>
+
+    <!-- Audio -->
+    <section>
+      <h2>Event Theme Music (Audio)</h2>
+      <audio controls preload="none">
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </section>
+
+    <!-- Video -->
+    <section>
+      <h2>Event Promo (Video)</h2>
+      <video controls width="480" height="270" poster="images/sunset.jpg" preload="metadata">
+        <source src="nature.mp4" type="video/mp4">
+        <source src="tech.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <!-- Link to the event video on another site -->
+    <section>
+      <h2>More Information</h2>
+      <p><a href="https://www.chitkara.edu.in" target="_blank" rel="noopener">Visit the university website</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Aashima Jethi</p>
+  </footer>
+
+</body>
+</html>
