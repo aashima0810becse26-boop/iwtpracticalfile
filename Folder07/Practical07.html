@@ -1,0 +1,64 @@
+<!--Aim:
+Enhance the student registration form by implementing HTML5 validation using
+required, pattern, min, max, minlength, maxlength, email, and other appropriate
+attributes.
+-->
+<!DOCTYPE html>
+<!-- Practical 7: HTML5 form validation - Aashima Jethi -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form with Validation</title>
+</head>
+<body>
+
+  <h1>Student Registration</h1>
+
+  <form action="#" method="post">
+
+    <p>
+      <label for="name">Name *</label><br>
+      <input type="text" id="name" required minlength="3" maxlength="30" pattern="[A-Za-z ]+" title="Letters and spaces only">
+    </p>
+
+    <p>
+      <label for="email">Email *</label><br>
+      <input type="email" id="email" required>
+    </p>
+
+    <p>
+      <label for="phone">Mobile *</label><br>
+      <input type="tel" id="phone" required pattern="[6-9][0-9]{9}" title="10 digits, starting with 6 to 9">
+    </p>
+
+    <p>
+      <label for="pass">Password * (8 to 20 characters)</label><br>
+      <input type="password" id="pass" required minlength="8" maxlength="20">
+    </p>
+
+    <p>
+      <label for="age">Age * (16 to 30)</label><br>
+      <input type="number" id="age" required min="16" max="30">
+    </p>
+
+    <p>
+      <label for="course">Course *</label>
+      <select id="course" required>
+        <option value="">-- Select --</option>
+        <option>B.E. CSE</option>
+        <option>B.E. ECE</option>
+      </select>
+    </p>
+
+    <p>
+      <input type="checkbox" id="agree" required>
+      <label for="agree">I agree to the terms *</label>
+    </p>
+
+    <button type="submit">Register</button>
+    <button type="reset">Clear</button>
+
+  </form>
+
+</body>
+</html>
