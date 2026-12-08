@@ -1,0 +1,51 @@
+<!--Aim:
+Create a webpage and style it using inline, internal, and external CSS, demonstrating
+selectors, colors, units, typography, and basic text styling
+-->
+<!DOCTYPE html>
+<!-- Practical 11: Inline, internal and external CSS - Aashima Jethi -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Basics</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Internal CSS -->
+  <style>
+    h2 { color: #b45309; text-transform: uppercase; }
+    .internal { color: #7c3aed; font-style: italic; line-height: 1.8; }
+    .box { width: 50%; background: lightblue; }      /* percentage */
+    .box2 { width: 15em; background: lightgreen; }   /* em */
+    .box3 { width: 200px; background: #fde68a; }     /* px */
+  </style>
+</head>
+<body>
+  <h1>CSS Practical</h1>
+
+  <h2>Inline CSS</h2>
+  <p style="color: white; background-color: teal; padding: 10px;">Styled with the style attribute.</p>
+
+  <h2>Internal CSS</h2>
+  <p class="internal">Styled with a style block in the head.</p>
+
+  <h2>External CSS</h2>
+  <p class="external">Styled with the linked style.css file.</p>
+
+  <h2>Colors and units</h2>
+  <p><span style="color: #dc2626;">HEX</span>, <span style="color: rgb(37,99,235);">RGB</span>,
+     <span style="color: hsl(150,60%,30%);">HSL</span>, <span style="color: tomato;">Name</span></p>
+  <div class="box">50%</div>
+  <div class="box2">15em</div>
+  <div class="box3">200px</div>
+</body>
+</html>
+
+style.css
+
+css
+/* External CSS */
+body { font-family: Verdana, sans-serif; background-color: #f0fdfa; }
+h1 { color: teal; text-align: center; letter-spacing: 2px; }
+.external { font-size: 1.2rem; color: #1e293b; text-align: justify; text-decoration: underline; }
